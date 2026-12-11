@@ -48,3 +48,8 @@ flowchart TD
   non-positive durations, implausible physiology, and inverted blood pressure.
 - Model releases require calibration reporting, per-profile metrics, and
   aggregate-only evaluation cells large enough for a stable estimate.
+- `model_registry` refuses to serve an artifact whose checksum, feature
+  version, supported profiles, release status, or medical validation gates do
+  not match. Medical use additionally requires a validated, calibrated model.
+- `evaluation.release_gate` blocks a release when any required profile is
+  missing, its cell is too small, or its calibration error exceeds the limit.
