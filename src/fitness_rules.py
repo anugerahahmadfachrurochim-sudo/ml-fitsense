@@ -25,6 +25,14 @@ class FitnessRuleResult:
         }
 
 
+def _first_number(observation: dict, *names: str) -> float | None:
+    for name in names:
+        value = observation.get(name)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return float(value)
+    return None
+
+
 def classify_activity(observation: dict) -> FitnessRuleResult:
     activity = str(observation.get("activity_kind", "")).strip().lower()
     supported = {
@@ -47,8 +55,10 @@ def classify_activity(observation: dict) -> FitnessRuleResult:
             limitation_keys=("activity_requires_supported_activity_kind",),
         )
 
-    heart_rate = observation.get("average_heart_rate")
-    if not isinstance(heart_rate, (int, float)):
+    heart_rate = _first_number(
+        observation, "average_heart_rate", "heart_rate", "pulse_rate_bpm"
+    )
+    if heart_rate is None:
         intensity = "unknown"
     elif heart_rate < 100:
         intensity = "light"

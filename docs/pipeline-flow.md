@@ -41,6 +41,26 @@ flowchart TD
    claim of direct organ inspection or diagnosis.
 5. Every result carries version, provenance, limitations, and safety flags.
 
+## Service boundary
+
+`src/service.py` is the JSON-in/JSON-out facade the backend adapter calls:
+
+```python
+analyze(payload, locale="id") -> envelope
+```
+
+- `observation_schema.parse_observation` validates body, vitals, labs,
+  symptoms, source, timestamp, profile, and activity with stable rejection
+  reasons (`out_of_range_<field>`, `invalid_type_<field>`,
+  `conflicting_blood_pressure`, `unknown_profile`, ...).
+- The service combines the fitness baseline and health screening into one
+  envelope with the worst status, worst data quality, bounded confidence,
+  merged explanations/limitations, safety flags, warnings, and rejected
+  inputs.
+- Medical output remains rules-only: no model artifact can override the
+  deterministic screening.
+- Empty or fully invalid input abstains instead of guessing.
+
 ## Evaluation
 
 - Unit and contract tests: `python -m pytest`.
