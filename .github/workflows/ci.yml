@@ -29,3 +29,24 @@ jobs:
         run: python -m compileall -q src
       - name: Run tests
         run: python -m pytest -q
+
+  train:
+    name: Training smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Generate CI dataset
+        run: python generate_dataset.py --rows 3000 --output data/ci_dataset.csv
+      - name: Train every module
+        run: python train.py --input data/ci_dataset.csv --output models-ci --reports reports-ci
+      - name: Inference in Indonesian
+        run: python run_inference.py --models models-ci --locale id
+      - name: Inference in English
+        run: python run_inference.py --models models-ci --locale en
