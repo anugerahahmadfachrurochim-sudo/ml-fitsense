@@ -1,0 +1,622 @@
+{
+  "modelVersion": "fitsense-ml-v3",
+  "trainedAt": "2026-12-11T19:33:07.544949+00:00",
+  "dataset": {
+    "rows": 20000,
+    "sports": [
+      "cycling",
+      "fitness",
+      "gym",
+      "home_workout",
+      "jogging",
+      "running",
+      "walking"
+    ],
+    "synthetic": true,
+    "sportsCovered": [
+      "fitness",
+      "gym",
+      "home_workout",
+      "jogging",
+      "running",
+      "cycling",
+      "walking"
+    ],
+    "targets": {
+      "calorie_model": "calories",
+      "intensity_model": "intensity",
+      "fitness_model": "fitness_score",
+      "cardiovascular_model": "cardiovascular_screening",
+      "metabolic_model": "metabolic_screening",
+      "symptom_risk_model": "symptom_risk_level"
+    },
+    "columns": 59
+  },
+  "split": {
+    "train": 12800,
+    "validation": 3200,
+    "test": 4000
+  },
+  "features": [
+    "activity_kind",
+    "body_weight_kg",
+    "duration_minutes",
+    "distance_km",
+    "speed_kmh",
+    "elevation_gain_m",
+    "average_heart_rate",
+    "cadence",
+    "resting_heart_rate",
+    "heart_rate_variability_ms",
+    "pulse_rate_bpm",
+    "systolic_bp",
+    "diastolic_bp",
+    "spo2_percent",
+    "body_temperature_c",
+    "fasting_glucose_mg_dl",
+    "hba1c_percent",
+    "total_cholesterol_mg_dl",
+    "hemoglobin_g_dl",
+    "waist_cm",
+    "body_fat_percent",
+    "sleep_hours",
+    "age_years",
+    "height_cm",
+    "sex",
+    "smoking_status",
+    "medication_count",
+    "symptom_count",
+    "chest_pain",
+    "shortness_of_breath",
+    "dizziness",
+    "fatigue",
+    "palpitations",
+    "cough",
+    "fever",
+    "swelling",
+    "abdominal_pain",
+    "headache",
+    "joint_pain",
+    "thirst_excess",
+    "frequent_urination",
+    "pace_minutes_per_km",
+    "heart_rate_reserve_proxy",
+    "elevation_per_km",
+    "bmi",
+    "mean_arterial_pressure",
+    "max_heart_rate_expected",
+    "heart_rate_intensity",
+    "symptom_burden",
+    "glucose_risk_ratio",
+    "blood_pressure_risk_ratio",
+    "wellness_index"
+  ],
+  "modules": {
+    "calorie_model": {
+      "task": "regression",
+      "target": "calories",
+      "artifact": "calorie_model.joblib",
+      "validation": {
+        "mae": 31.610350613438204,
+        "rmse": 44.02359887691256,
+        "r2": 0.9930538418356295,
+        "mape": 0.07607615251214313,
+        "task": "regression",
+        "target": "calories"
+      },
+      "test": {
+        "mae": 32.298507294512206,
+        "rmse": 44.954680055144934,
+        "r2": 0.9927527108799773,
+        "mape": 0.07195538081775783
+      }
+    },
+    "intensity_model": {
+      "task": "classification",
+      "target": "intensity",
+      "artifact": "intensity_model.joblib",
+      "validation": {
+        "accuracy": 0.9996875,
+        "macroF1": 0.9995317085275576,
+        "labels": [
+          "high",
+          "low",
+          "moderate"
+        ],
+        "classificationReport": {
+          "high": {
+            "precision": 0.9981884057971014,
+            "recall": 1.0,
+            "f1-score": 0.99909338168631,
+            "support": 551.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1645.0
+          },
+          "moderate": {
+            "precision": 1.0,
+            "recall": 0.999003984063745,
+            "f1-score": 0.9995017438963627,
+            "support": 1004.0
+          },
+          "accuracy": 0.9996875,
+          "macro avg": {
+            "precision": 0.9993961352657005,
+            "recall": 0.9996679946879151,
+            "f1-score": 0.9995317085275576,
+            "support": 3200.0
+          },
+          "weighted avg": {
+            "precision": 0.9996880661231884,
+            "recall": 0.9996875,
+            "f1-score": 0.9996875638065953,
+            "support": 3200.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            551,
+            0,
+            0
+          ],
+          [
+            0,
+            1645,
+            0
+          ],
+          [
+            1,
+            0,
+            1003
+          ]
+        ],
+        "rocAucOvrMacro": 1.0,
+        "rocAucStatus": "computed",
+        "task": "classification",
+        "target": "intensity"
+      },
+      "test": {
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "labels": [
+          "high",
+          "low",
+          "moderate"
+        ],
+        "classificationReport": {
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 750.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1982.0
+          },
+          "moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1268.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4000.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            750,
+            0,
+            0
+          ],
+          [
+            0,
+            1982,
+            0
+          ],
+          [
+            0,
+            0,
+            1268
+          ]
+        ],
+        "rocAucOvrMacro": 1.0,
+        "rocAucStatus": "computed"
+      }
+    },
+    "fitness_model": {
+      "task": "regression",
+      "target": "fitness_score",
+      "artifact": "fitness_model.joblib",
+      "validation": {
+        "mae": 0.21847206439389397,
+        "rmse": 0.30482053073808335,
+        "r2": 0.9993388174530164,
+        "mape": 0.003578976762562985,
+        "task": "regression",
+        "target": "fitness_score"
+      },
+      "test": {
+        "mae": 0.22413242698586447,
+        "rmse": 0.3077336323922145,
+        "r2": 0.9993505753251287,
+        "mape": 0.0036539643768161295
+      }
+    },
+    "cardiovascular_model": {
+      "task": "classification",
+      "target": "cardiovascular_screening",
+      "artifact": "cardiovascular_model.joblib",
+      "validation": {
+        "accuracy": 0.999375,
+        "macroF1": 0.9993580484673408,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "classificationReport": {
+          "0": {
+            "precision": 1.0,
+            "recall": 0.99892530897367,
+            "f1-score": 0.9994623655913979,
+            "support": 1861.0
+          },
+          "1": {
+            "precision": 0.9985085756897838,
+            "recall": 1.0,
+            "f1-score": 0.9992537313432835,
+            "support": 1339.0
+          },
+          "accuracy": 0.999375,
+          "macro avg": {
+            "precision": 0.9992542878448919,
+            "recall": 0.999462654486835,
+            "f1-score": 0.9993580484673408,
+            "support": 3200.0
+          },
+          "weighted avg": {
+            "precision": 0.9993759321401938,
+            "recall": 0.999375,
+            "f1-score": 0.9993750651982026,
+            "support": 3200.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            1859,
+            2
+          ],
+          [
+            0,
+            1339
+          ]
+        ],
+        "rocAuc": 0.999997993482027,
+        "rocAucStatus": "computed",
+        "task": "classification",
+        "target": "cardiovascular_screening"
+      },
+      "test": {
+        "accuracy": 0.99975,
+        "macroF1": 0.9997453416461459,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "classificationReport": {
+          "0": {
+            "precision": 1.0,
+            "recall": 0.9995596653456627,
+            "f1-score": 0.9997797841885048,
+            "support": 2271.0
+          },
+          "1": {
+            "precision": 0.999421965317919,
+            "recall": 1.0,
+            "f1-score": 0.9997108991037872,
+            "support": 1729.0
+          },
+          "accuracy": 0.99975,
+          "macro avg": {
+            "precision": 0.9997109826589595,
+            "recall": 0.9997798326728313,
+            "f1-score": 0.9997453416461459,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9997501445086705,
+            "recall": 0.99975,
+            "f1-score": 0.9997500086106357,
+            "support": 4000.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            2270,
+            1
+          ],
+          [
+            0,
+            1729
+          ]
+        ],
+        "rocAuc": 1.0,
+        "rocAucStatus": "computed"
+      }
+    },
+    "metabolic_model": {
+      "task": "classification",
+      "target": "metabolic_screening",
+      "artifact": "metabolic_model.joblib",
+      "validation": {
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "classificationReport": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2540.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 660.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3200.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3200.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            2540,
+            0
+          ],
+          [
+            0,
+            660
+          ]
+        ],
+        "rocAuc": 1.0,
+        "rocAucStatus": "computed",
+        "task": "classification",
+        "target": "metabolic_screening"
+      },
+      "test": {
+        "accuracy": 0.99925,
+        "macroF1": 0.9989068966531818,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "classificationReport": {
+          "0": {
+            "precision": 1.0,
+            "recall": 0.9990390775144138,
+            "f1-score": 0.9995193078032366,
+            "support": 3122.0
+          },
+          "1": {
+            "precision": 0.996594778660613,
+            "recall": 1.0,
+            "f1-score": 0.9982944855031268,
+            "support": 878.0
+          },
+          "accuracy": 0.99925,
+          "macro avg": {
+            "precision": 0.9982973893303064,
+            "recall": 0.9995195387572069,
+            "f1-score": 0.9989068966531818,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.9992525539160045,
+            "recall": 0.99925,
+            "f1-score": 0.9992504593083624,
+            "support": 4000.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            3119,
+            3
+          ],
+          [
+            0,
+            878
+          ]
+        ],
+        "rocAuc": 1.0,
+        "rocAucStatus": "computed"
+      }
+    },
+    "symptom_risk_model": {
+      "task": "classification",
+      "target": "symptom_risk_level",
+      "artifact": "symptom_risk_model.joblib",
+      "validation": {
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "labels": [
+          "high",
+          "low",
+          "moderate"
+        ],
+        "classificationReport": {
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 254.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1082.0
+          },
+          "moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1864.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3200.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3200.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            254,
+            0,
+            0
+          ],
+          [
+            0,
+            1082,
+            0
+          ],
+          [
+            0,
+            0,
+            1864
+          ]
+        ],
+        "rocAucOvrMacro": 1.0,
+        "rocAucStatus": "computed",
+        "task": "classification",
+        "target": "symptom_risk_level"
+      },
+      "test": {
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "labels": [
+          "high",
+          "low",
+          "moderate"
+        ],
+        "classificationReport": {
+          "high": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 318.0
+          },
+          "low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1352.0
+          },
+          "moderate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2330.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4000.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            318,
+            0,
+            0
+          ],
+          [
+            0,
+            1352,
+            0
+          ],
+          [
+            0,
+            0,
+            2330
+          ]
+        ],
+        "rocAucOvrMacro": 1.0,
+        "rocAucStatus": "computed"
+      }
+    }
+  },
+  "locales": {
+    "id": {
+      "title": "Machine learning FitSense",
+      "disclaimer": "Hasil ini hanya skrining edukasional, bukan diagnosis.",
+      "consult": "Konsultasikan hasil dengan tenaga kesehatan.",
+      "organNote": "Sistem organ disimpulkan dari data yang Anda laporkan, bukan pemeriksaan langsung."
+    },
+    "en": {
+      "title": "FitSense machine learning",
+      "disclaimer": "This result is educational screening, not a diagnosis.",
+      "consult": "Discuss these results with a qualified healthcare professional.",
+      "organNote": "Organ systems are inferred from the data you reported, not directly examined."
+    }
+  },
+  "limitations": {
+    "id": [
+      "Dataset bootstrap masih sintetis, bukan data pengguna nyata.",
+      "Model ini skrining edukasional, bukan diagnosis medis.",
+      "Sistem organ disimpulkan dari data yang dilaporkan, bukan pemeriksaan langsung.",
+      "Latih ulang dengan data aktivitas dan kesehatan nyata yang berizin."
+    ],
+    "en": [
+      "The bootstrap dataset is synthetic, not real user data.",
+      "This is educational screening, not medical diagnosis.",
+      "Organ systems are inferred from reported data, not directly examined.",
+      "Retrain with consented real-world activity and health data."
+    ]
+  }
+}

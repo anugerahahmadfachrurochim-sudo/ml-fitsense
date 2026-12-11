@@ -1,3 +1,5 @@
+"""Shared configuration for the FitSense activity and health ML pipeline."""
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -5,6 +7,21 @@ DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
 
+SUPPORTED_LOCALES = ("id", "en")
+DEFAULT_LOCALE = "id"
+
+SPORTS = (
+    "fitness",
+    "gym",
+    "home_workout",
+    "jogging",
+    "running",
+    "cycling",
+    "walking",
+)
+
+# Every feature the models may consume. Missing values at inference time are
+# filled from FEATURE_DEFAULTS; they are never silently treated as measured.
 BASE_FEATURES = [
     "activity_kind", "body_weight_kg", "duration_minutes", "distance_km",
     "speed_kmh", "elevation_gain_m", "average_heart_rate", "cadence",
@@ -19,7 +36,78 @@ BASE_FEATURES = [
     "frequent_urination",
 ]
 FEATURES = BASE_FEATURES
+
+FEATURE_DEFAULTS = {
+    "activity_kind": "fitness",
+    "body_weight_kg": 65.0,
+    "duration_minutes": 30.0,
+    "distance_km": 3.0,
+    "speed_kmh": 6.0,
+    "elevation_gain_m": 10.0,
+    "average_heart_rate": 120.0,
+    "cadence": 140.0,
+    "resting_heart_rate": 70.0,
+    "heart_rate_variability_ms": 45.0,
+    "pulse_rate_bpm": 80.0,
+    "systolic_bp": 120.0,
+    "diastolic_bp": 80.0,
+    "spo2_percent": 98.0,
+    "body_temperature_c": 36.7,
+    "fasting_glucose_mg_dl": 90.0,
+    "hba1c_percent": 5.2,
+    "total_cholesterol_mg_dl": 180.0,
+    "hemoglobin_g_dl": 14.0,
+    "waist_cm": 80.0,
+    "body_fat_percent": 22.0,
+    "sleep_hours": 7.0,
+    "age_years": 30.0,
+    "height_cm": 168.0,
+    "sex": "other",
+    "smoking_status": "never",
+    "medication_count": 0,
+    "symptom_count": 0,
+    "chest_pain": 0,
+    "shortness_of_breath": 0,
+    "dizziness": 0,
+    "fatigue": 0,
+    "palpitations": 0,
+    "cough": 0,
+    "fever": 0,
+    "swelling": 0,
+    "abdominal_pain": 0,
+    "headache": 0,
+    "joint_pain": 0,
+    "thirst_excess": 0,
+    "frequent_urination": 0,
+}
+
 TARGETS = [
-    "calories", "intensity", "fitness_score", "cardiovascular_screening",
-    "metabolic_screening", "symptom_risk_level", "organ_screening_json",
+    "calories",
+    "intensity",
+    "fitness_score",
+    "cardiovascular_screening",
+    "metabolic_screening",
+    "symptom_risk_level",
 ]
+
+# artifact name -> target and task. This registry is the single source of
+# truth for training, evaluation, and inference.
+MODEL_SPECS = {
+    "calorie_model": {"target": "calories", "task": "regression"},
+    "intensity_model": {"target": "intensity", "task": "classification"},
+    "fitness_model": {"target": "fitness_score", "task": "regression"},
+    "cardiovascular_model": {
+        "target": "cardiovascular_screening",
+        "task": "classification",
+    },
+    "metabolic_model": {
+        "target": "metabolic_screening",
+        "task": "classification",
+    },
+    "symptom_risk_model": {
+        "target": "symptom_risk_level",
+        "task": "classification",
+    },
+}
+
+MODEL_VERSION = "fitsense-ml-v3"

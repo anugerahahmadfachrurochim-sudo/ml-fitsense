@@ -1,26 +1,15 @@
 from dataclasses import dataclass
-import pandas as pd
-from .config import FEATURES, TARGETS
 
-# Column -> (minimum, maximum). Bounds are physiological plausibility limits,
-# not clinical thresholds; values outside them indicate unit or sensor errors.
-RANGES = {
-    "height_cm": (80, 250),
-    "body_weight_kg": (20, 400),
-    "systolic_bp": (40, 300),
-    "diastolic_bp": (20, 200),
-    "resting_heart_rate": (20, 200),
-    "average_heart_rate": (20, 250),
-    "pulse_rate_bpm": (20, 250),
-    "spo2_percent": (50, 100),
-    "body_temperature_c": (30, 45),
-    "fasting_glucose_mg_dl": (20, 700),
-    "hba1c_percent": (3, 20),
-    "total_cholesterol_mg_dl": (50, 800),
-    "hemoglobin_g_dl": (2, 25),
-    "sleep_hours": (0, 24),
-    "age_years": (0, 120),
-}
+import pandas as pd
+
+from .config import FEATURES
+from .health_screening import SUPPORTED_RANGES
+
+# Bounds are physiological plausibility limits, not clinical thresholds;
+# values outside them indicate unit or sensor errors.
+RANGES = SUPPORTED_RANGES
+
+TRAINING_TARGETS = ("calories", "intensity", "fitness_score")
 
 
 @dataclass(frozen=True)
@@ -31,16 +20,10 @@ class DatasetReport:
     duplicate_rows: int
 
 
-def validate_dataset(frame: pd.DataFrame, require_targets: bool = True) -> DatasetReport:
-    required = (
-        FEATURES + TARGETS[:3]
-        if require_targets and len(frame) > 1
-        else ["activity_kind", "body_weight_kg", "duration_minutes",
-              "distance_km", "speed_kmh", "elevation_gain_m",
-              "average_heart_rate", "cadence", "calories", "intensity"]
-        if require_targets
-        else FEATURES
-    )
+def validate_dataset(
+    frame: pd.DataFrame, require_targets: bool = True
+) -> DatasetReport:
+    required = FEATURES + list(TRAINING_TARGETS) if require_targets else FEATURES
     missing = sorted(set(required) - set(frame.columns))
     if missing:
         raise ValueError(f"Missing columns: {missing}")

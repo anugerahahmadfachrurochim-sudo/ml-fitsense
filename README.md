@@ -1,76 +1,124 @@
 # FitSense Activity & Health ML
 
-This directory contains the complete reproducible FitSense activity ML
-pipeline. It is not a medical diagnostic system.
+Reproducible ML workspace for FitSense, located at the project root:
 
-The dataset generator covers fitness, gym, home workout, jogging, running,
-cycling, walking, body measurements, heart rate, pulse, HRV, blood pressure,
-oxygen saturation, temperature, glucose, HbA1c, cholesterol, hemoglobin,
-sleep, symptoms, and broad organ-system screening labels. Organ-system output
-means “screening signal/insufficient data”, not a claim that the app can
-inspect or diagnose an organ.
+```text
+C:\Users\Nnoeccell\Applikasi-Penelitian\ml
+```
+
+It covers seven sports (fitness, gym, home workout, jogging, running, cycling,
+walking), body metrics, heart rate and pulse, blood pressure, oxygen
+saturation, temperature, glucose, HbA1c, cholesterol, hemoglobin, sleep,
+reported symptoms, and broad organ-system screening.
+
+**Safety:** this is educational screening, not a diagnosis or a medical
+device. Organ-system output means “screening signal from reported data”, never
+direct organ inspection. The bootstrap dataset is synthetic; metrics are only
+meaningful after retraining on consented, labeled real-world data.
+
+## Architecture
+
+```text
+observation payload (manual / sensor / wearable / GPS / lab)
+        │
+        ▼
+observation_schema.parse_observation  ── rejects invalid values
+        │
+        ▼
+data_quality.assess_observation_quality
+        │
+        ├──► fitness_rules.classify_activity
+        ├──► health_screening.screen_health
+        │        ├─ BMI + ideal weight range
+        │        ├─ vital flags (BP, HR, glucose, SpO2, temperature)
+        │        ├─ organ-system screening signals
+        │        └─ bilingual warnings
+        │
+        ▼
+service.analyze  ── deterministic envelope (locale: id | en)
+        │
+        ▼
+inference.ActivityPredictor ── trained model registry
+        ├─ calorie_model
+        ├─ intensity_model
+        ├─ fitness_model
+        ├─ cardiovascular_model
+        ├─ metabolic_model
+        └─ symptom_risk_model
+```
 
 ## Structure
 
-- `data/`: raw, validated, and processed datasets.
-- `models/`: versioned serialized models and metadata.
-- `src/`: schema validation, feature engineering, model factories, inference,
-  health screening, localization, contracts, and monitoring.
-- `tests/`: automated data and feature tests.
-- `reports/`: evaluation reports and drift reports.
-- `generate_dataset.py`: synthetic bootstrap data generator.
-- `train.py`: training, model selection, evaluation, and artifact writer.
-- `run_inference.py`: local inference smoke test.
-- `install_and_train.ps1`: Windows setup and full training command.
+```text
+ml/
+├── data/                       generated datasets
+├── docs/                       pipeline, dictionary, and API contract
+├── models/                     serialized models + metadata
+├── reports/                    evaluation report + model card
+├── src/
+│   ├── config.py               features, sports, model registry
+│   ├── contracts.py            bilingual client contract constants
+│   ├── data_quality.py         source/timestamp/staleness checks
+│   ├── data_schema.py          dataset validation
+│   ├── evaluation.py           calibration and release gates
+│   ├── features.py             feature engineering + defaults
+│   ├── fitness_rules.py        deterministic fitness baseline
+│   ├── health_screening.py     BMI, vitals, symptoms, organ systems
+│   ├── inference.py            unified bilingual prediction report
+│   ├── localization.py         ID/EN message catalog
+│   ├── model_registry.py       artifact provenance and compatibility
+│   ├── models.py               model factories
+│   ├── monitoring.py           prediction logging
+│   ├── observation_schema.py   canonical observation validation
+│   ├── prediction_service.py   rules/model facade
+│   ├── service.py              JSON-in/JSON-out intelligence service
+│   └── training.py             split, fit, and evaluation helpers
+├── tests/                      data, feature, model, service tests
+├── generate_dataset.py         synthetic bootstrap generator
+├── train.py                    multi-module training + reports
+├── run_inference.py            bilingual inference smoke test
+├── install_and_train.ps1       Windows setup and full run
+└── requirements.txt
+```
+
+## Commands
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+cd C:\Users\Nnoeccell\Applikasi-Penelitian\ml
+python -m pip install -r requirements.txt
 python generate_dataset.py --rows 20000 --output data/activity_health_dataset.csv
-python train.py --input data/activity_dataset.csv --output models
+python train.py --input data/activity_health_dataset.csv --output models
 python -m pytest
-python run_inference.py --activity '{"activity_kind":"running","body_weight_kg":70,"duration_minutes":30,"distance_km":5,"speed_kmh":10,"elevation_gain_m":20,"average_heart_rate":150,"cadence":170}'
+python run_inference.py --locale id
+python run_inference.py --locale en
 ```
 
-Models:
+## Models
 
-- `calorie_model.joblib`: calorie regression model
-- `intensity_model.joblib`: intensity classifier
-- `metadata.json`: feature order, metrics, and model version
+| Artifact | Task | Target |
+|---|---|---|
+| `calorie_model.joblib` | regression | calories |
+| `intensity_model.joblib` | classification | intensity |
+| `fitness_model.joblib` | regression | fitness score |
+| `cardiovascular_model.joblib` | classification | cardiovascular screening |
+| `metabolic_model.joblib` | classification | metabolic screening |
+| `symptom_risk_model.joblib` | classification | symptom risk level |
 
-Use real, consented, de-identified activity records for production retraining.
-# FitSense ML
+`models/metadata.json` records features, splits, metrics, locales, and
+limitations. `reports/model_card.md` is the human-readable model card.
 
-FitSense ML provides explainable fitness intelligence and bounded health
-screening signals for the mobile and backend applications.
+## Bilingual contract
 
-## Supported domains
+Every response carries a `locale` (`id` or `en`) plus stable machine ids.
+Human-readable text is resolved from `src/localization.py`; a response also
+includes both language variants of the safety disclaimers so a client can
+switch language without calling again. Indonesian is the default.
 
-Fitness, gym, home workout, jogging, running, cycling, walking, body metrics,
-heart rate/pulse, blood pressure, glucose, oxygen saturation, temperature,
-symptoms, and supplied ECG/lab summaries.
+## Limitations
 
-## Safety boundary
-
-Outputs are forecasts, fitness guidance, trends, or screening signals. They
-are not diagnoses and do not directly inspect organs. The health layer only
-uses observations supplied by the user, sensors, wearables, glucometers, ECG,
-labs, or approved integrations. Missing, stale, malformed, or conflicting data
-causes abstention or a deterministic fallback; values are never invented.
-
-## Runtime modes
-
-- Deterministic rules always run locally and on the backend.
-- Lightweight local inference may be added only with a versioned compatible
-  artifact.
-- Heavier model inference runs through the backend/cloud adapter when online.
-- Every result carries status, confidence, data quality, source, timestamps,
-  model/rule version, explanations, limitations, and safety keys.
-
-## Development
-
-```powershell
-pip install -r requirements-dev.txt
-python -m pytest
-```
+- The bootstrap dataset is synthetic and labels are rule-derived.
+- Medical models are not validated for clinical use.
+- The system cannot measure organs, blood values, or heart rate by itself; it
+  only uses values that a device, lab, wearable, or user actually supplies.
+- Retrain with consented, de-identified, professionally labeled data before
+  making any health claim.
