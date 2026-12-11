@@ -1,0 +1,130 @@
+{
+  "modelVersion": "activity-ml-v2",
+  "trainedAt": "2026-12-11T16:18:07.039599+00:00",
+  "datasetRows": 20000,
+  "split": {
+    "train": 12800,
+    "validation": 3200,
+    "test": 4000
+  },
+  "features": [
+    "activity_kind",
+    "body_weight_kg",
+    "duration_minutes",
+    "distance_km",
+    "speed_kmh",
+    "elevation_gain_m",
+    "average_heart_rate",
+    "cadence",
+    "resting_heart_rate",
+    "heart_rate_variability_ms",
+    "pulse_rate_bpm",
+    "systolic_bp",
+    "diastolic_bp",
+    "spo2_percent",
+    "body_temperature_c",
+    "fasting_glucose_mg_dl",
+    "hba1c_percent",
+    "total_cholesterol_mg_dl",
+    "hemoglobin_g_dl",
+    "waist_cm",
+    "body_fat_percent",
+    "sleep_hours",
+    "age_years",
+    "height_cm",
+    "sex",
+    "smoking_status",
+    "medication_count",
+    "symptom_count",
+    "chest_pain",
+    "shortness_of_breath",
+    "dizziness",
+    "fatigue",
+    "palpitations",
+    "cough",
+    "fever",
+    "swelling",
+    "abdominal_pain",
+    "headache",
+    "joint_pain",
+    "thirst_excess",
+    "frequent_urination",
+    "pace_minutes_per_km",
+    "heart_rate_reserve_proxy",
+    "elevation_per_km"
+  ],
+  "metrics": {
+    "calorie": {
+      "selectedModel": "gradient_boosting",
+      "validation": {
+        "gradient_boosting": {
+          "mae": 33.560367991246196,
+          "rmse": 46.49209379257276,
+          "r2": 0.9925767929865202
+        }
+      },
+      "testMae": 32.10481092254591,
+      "testRmse": 45.01835262705261,
+      "testR2": 0.992449342609495
+    },
+    "intensity": {
+      "accuracy": 1.0,
+      "macroF1": 1.0,
+      "classificationReport": {
+        "high": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 719.0
+        },
+        "low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2024.0
+        },
+        "moderate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1257.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4000.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4000.0
+        }
+      },
+      "confusionMatrix": [
+        [
+          719,
+          0,
+          0
+        ],
+        [
+          0,
+          2024,
+          0
+        ],
+        [
+          0,
+          0,
+          1257
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Bootstrap dataset is synthetic.",
+    "Not a medical diagnostic model.",
+    "Retrain with consented real-world labeled activity data."
+  ]
+}
