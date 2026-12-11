@@ -71,5 +71,6 @@ causes abstention or a deterministic fallback; values are never invented.
 ## Development
 
 ```powershell
+pip install -r requirements-dev.txt
 python -m pytest
 ```
