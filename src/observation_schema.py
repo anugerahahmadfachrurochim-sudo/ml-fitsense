@@ -92,6 +92,7 @@ class Observation:
     source: str | None = None
     observed_at: datetime | None = None
     profile: str = "general"
+    sex: str = "unknown"
     activity_kind: str | None = None
     rejected: tuple[tuple[str, str], ...] = ()
 
@@ -108,6 +109,7 @@ class Observation:
             if self.observed_at
             else None,
             "profile": self.profile,
+            "sex": self.sex,
             "activity_kind": self.activity_kind,
         }
 
@@ -217,6 +219,14 @@ def parse_observation(
         else:
             rejected.append(("profile", "unknown_profile"))
 
+    sex = "unknown"
+    sex_raw = payload.get("sex")
+    if sex_raw is not None:
+        if isinstance(sex_raw, str) and sex_raw.strip().lower() in SEXES:
+            sex = sex_raw.strip().lower()
+        else:
+            rejected.append(("sex", "unknown_sex"))
+
     activity: str | None = None
     activity_raw = payload.get("activity_kind")
     if activity_raw is not None:
@@ -234,6 +244,7 @@ def parse_observation(
         source=source,
         observed_at=observed_at,
         profile=profile,
+        sex=sex,
         activity_kind=activity,
         rejected=tuple(rejected),
     )

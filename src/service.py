@@ -47,14 +47,15 @@ def _envelope(observation: Observation, locale: str) -> dict:
     )
     health_payload = health.to_dict(locale)
 
-    status = _worst_status([fitness.status, health.status])
-    confidence = round(
-        min(
-            health.confidence,
-            0.55 if fitness.status == "ok" else 0.25,
-        ),
-        2,
-    )
+    # The activity baseline only applies when an activity was reported. A
+    # health-only screening must not be marked insufficient by its absence.
+    statuses = [health.status]
+    confidence = health.confidence
+    if observation.activity_kind:
+        statuses.append(fitness.status)
+        confidence = min(confidence, 0.55 if fitness.status == "ok" else 0.25)
+    status = _worst_status(statuses)
+    confidence = round(confidence, 2)
     data_quality = _worst_quality([fitness.data_quality, health.data_quality])
 
     limitations = _dedupe(
@@ -101,11 +102,59 @@ def _envelope(observation: Observation, locale: str) -> dict:
     }
 
 
+_SYMPTOM_FEATURES = frozenset(
+    {
+        "chest_pain",
+        "shortness_of_breath",
+        "dizziness",
+        "fatigue",
+        "palpitations",
+        "cough",
+        "fever",
+        "swelling",
+        "abdominal_pain",
+        "headache",
+        "joint_pain",
+        "thirst_excess",
+        "frequent_urination",
+    }
+)
+
+
+def _model_activity(observation: Observation) -> dict:
+    """Flatten one validated observation into model feature columns."""
+    activity = dict(observation.values)
+    for symptom in observation.symptoms:
+        if symptom in _SYMPTOM_FEATURES:
+            activity[symptom] = 1
+    activity["symptom_count"] = len(observation.symptoms)
+    if observation.sex != "unknown":
+        activity["sex"] = observation.sex
+    if observation.activity_kind:
+        activity["activity_kind"] = observation.activity_kind
+    return activity
+
+
+def _model_section(
+    observation: Observation, locale: str, predictor
+) -> dict:
+    """Trained-model predictions, kept apart from the rules-only screening."""
+    report = predictor.predict(_model_activity(observation), locale=locale)
+    return {
+        "modelVersion": report.get("modelVersion"),
+        "predictions": report.get("predictions", {}),
+        "recommendations": report.get("recommendations", []),
+        "disclaimer": report.get("disclaimer"),
+        "locale": report.get("locale", locale),
+    }
+
+
 def analyze(
     payload: dict,
     *,
     locale: str = "id",
     now: datetime | None = None,
+    predictor=None,
 ) -> dict:
     """Validate one observation, then return a bounded intelligence result.
 
@@ -140,4 +189,7 @@ def analyze(
             ],
             "locale": locale if locale in SUPPORTED_LOCALES else "id",
         }
-    return _envelope(observation, locale)
+    envelope = _envelope(observation, locale)
+    if predictor is not None:
+        envelope["models"] = _model_section(observation, locale, predictor)
+    return envelope
