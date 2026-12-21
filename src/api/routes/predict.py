@@ -1,12 +1,13 @@
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
+from ..dependencies import require_api_key
 from ...ml.inference import load_default_predictor
 from ...ml.model_registry import IncompatibleModelError
 from ...services.prediction_service import predict_activity as build_prediction
 
-router = APIRouter(tags=["prediction"])
+router = APIRouter(tags=["prediction"], dependencies=[Depends(require_api_key)])
 
 
 @router.post("/predict")

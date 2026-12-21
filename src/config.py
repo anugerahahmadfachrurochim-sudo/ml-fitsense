@@ -1,5 +1,6 @@
 """Shared configuration for the FitSense activity and health ML pipeline."""
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,6 +8,10 @@ DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
 PREDICTION_LOG = ROOT / "logs" / "predictions.jsonl"
+
+# Shared secret with the backend. Empty means the API stays open (internal
+# deployment); when set, every prediction route requires the x-api-key header.
+API_KEY = os.getenv("FITSENSE_ML_API_KEY", "")
 
 SUPPORTED_LOCALES = ("id", "en")
 DEFAULT_LOCALE = "id"

@@ -127,3 +127,73 @@ measurement.
 The model must never say that it measured an organ, diagnosed a disease, or
 replaced a clinician. Values such as glucose, blood pressure, heart rate, and
 hemoglobin must come from a device, lab, wearable, or user entry.
+
+## HTTP routes
+
+| Route | Purpose |
+| --- | --- |
+| `GET /health` | Liveness probe. |
+| `GET /models` | Registry metadata and whether the artifacts pass the compatibility gate. |
+| `POST /analyze` | Rules envelope plus the trained-model section. |
+| `POST /predict` | Trained-model report only; `503` when the registry is rejected. |
+
+When `FITSENSE_ML_API_KEY` is set, `/analyze` and `/predict` require the
+`x-api-key` header; `/health` and `/models` stay public.
+
+### `models` section of `/analyze`
+
+Added when the registry is compatible. The health part of `result` stays
+rules-only; a model can never override it.
+
+```json
+{
+  "models": {
+    "modelVersion": "fitsense-ml-v3",
+    "predictions": {
+      "calories": {"status": "ok", "value": 417.48, "unit": "kcal"},
+      "intensity": {"status": "ok", "label": "moderate", "confidence": 0.87}
+    },
+    "recommendations": [{"key": "rec_intensity_moderate", "text": "..."}],
+    "disclaimer": "Hasil ini hanya skrining edukasional, bukan diagnosis.",
+    "locale": "id"
+  }
+}
+```
+
+### `POST /predict`
+
+Returns the full `ActivityPredictor.predict` report (the same fields shown in
+the response shape above) wrapped with its baseline metadata:
+
+```json
+{
+  "locale": "id",
+  "status": "ok",
+  "confidence": 0.7,
+  "dataQuality": "high",
+  "modelVersion": "fitsense-ml-v3",
+  "ruleVersion": "fitness-rules-v1",
+  "baseline": {"activityKind": "gym", "intensity": "moderate"},
+  "predictions": {"...": "..."},
+  "healthScreening": {"...": "..."},
+  "recommendations": [{"key": "rec_gym_recovery", "text": "..."}],
+  "disclaimers": {"id": ["..."], "en": ["..."]}
+}
+```
+
+### `GET /models`
+
+```json
+{
+  "status": "ready",
+  "reasons": [],
+  "modelVersion": "fitsense-ml-v3",
+  "trainedAt": "2026-12-11T19:33:07.544949+00:00",
+  "modules": ["calorie_model", "..."],
+  "locales": ["id", "en"],
+  "limitations": ["The bootstrap dataset is synthetic, not real user data."]
+}
+```
+
+`status` is `rejected` with stable `reasons` when the artifacts fail the gate
+(for example `incompatible_feature_version`).

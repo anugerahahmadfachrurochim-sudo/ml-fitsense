@@ -2,9 +2,10 @@ import logging
 from functools import lru_cache
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
 from ...config import PREDICTION_LOG
+from ..dependencies import require_api_key
 from ...ml.inference import ActivityPredictor, load_default_predictor
 from ...ml.model_registry import IncompatibleModelError
 from ...ml.monitoring import save_prediction_log
@@ -12,7 +13,7 @@ from ...services.service import analyze
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(tags=["intelligence"])
+router = APIRouter(tags=["intelligence"], dependencies=[Depends(require_api_key)])
 
 
 @lru_cache(maxsize=1)

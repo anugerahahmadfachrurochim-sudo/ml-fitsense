@@ -16,6 +16,31 @@ def test_health_endpoint() -> None:
     }
 
 
+def test_models_endpoint_reports_the_registry() -> None:
+    response = client.get("/models")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ready"
+    assert body["modelVersion"] == "fitsense-ml-v3"
+    assert body["modules"]
+    assert set(body["locales"]) == {"id", "en"}
+
+
+def test_api_key_is_enforced_only_when_configured(monkeypatch) -> None:
+    import src.api.dependencies as dependencies
+
+    monkeypatch.setattr(dependencies, "API_KEY", "secret")
+
+    denied = client.post("/analyze", json={"height_cm": 170})
+    assert denied.status_code == 401
+
+    allowed = client.post(
+        "/analyze", json={"height_cm": 170}, headers={"x-api-key": "secret"}
+    )
+    assert allowed.status_code == 200
+
+
 def test_analyze_returns_the_bilingual_envelope() -> None:
     response = client.post(
         "/analyze?locale=en",
