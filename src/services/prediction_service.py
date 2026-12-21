@@ -1,6 +1,6 @@
 """Unified ML/rules prediction facade with safe abstention."""
 
-from .fitness_rules import classify_activity
+from ..domain.fitness_rules import classify_activity
 
 
 def predict_activity(observation: dict, model=None) -> dict:

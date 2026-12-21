@@ -1,4 +1,4 @@
-from src.fitness_rules import classify_activity
+from src.domain.fitness_rules import classify_activity
 
 
 def test_supported_activity_returns_explainable_intensity():

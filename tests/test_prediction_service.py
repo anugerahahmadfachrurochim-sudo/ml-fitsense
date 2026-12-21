@@ -1,4 +1,4 @@
-from src.prediction_service import predict_activity
+from src.services.prediction_service import predict_activity
 
 
 def test_prediction_service_has_shared_result_metadata_without_model():

@@ -7,10 +7,10 @@ override the deterministic screening here.
 
 from datetime import datetime, timezone
 
-from .fitness_rules import classify_activity
-from .health_screening import screen_health
-from .localization import SUPPORTED_LOCALES
-from .observation_schema import Observation, parse_observation
+from ..domain.fitness_rules import classify_activity
+from ..domain.health_screening import screen_health
+from ..localization import SUPPORTED_LOCALES
+from ..domain.observation_schema import Observation, parse_observation
 
 SERVICE_VERSION = "intelligence-service-v1"
 

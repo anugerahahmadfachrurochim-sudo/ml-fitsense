@@ -2,8 +2,8 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from .config import FEATURES
-from .health_screening import SUPPORTED_RANGES
+from ..config import FEATURES
+from ..domain.health_screening import SUPPORTED_RANGES
 
 # Bounds are physiological plausibility limits, not clinical thresholds;
 # values outside them indicate unit or sensor errors.

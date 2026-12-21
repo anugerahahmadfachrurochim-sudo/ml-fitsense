@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.features import build_features, supplied_columns
+from src.data.features import build_features, supplied_columns
 
 
 def test_feature_engineering_adds_pace_and_elevation_features():

@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from .data_quality import assess_observation_quality
+from ..config import ACTIVITY_ALIASES, SPORTS
+from ..data.data_quality import assess_observation_quality
 
 
 @dataclass(frozen=True)
@@ -35,15 +36,8 @@ def _first_number(observation: dict, *names: str) -> float | None:
 
 def classify_activity(observation: dict) -> FitnessRuleResult:
     activity = str(observation.get("activity_kind", "")).strip().lower()
-    supported = {
-        "fitness",
-        "gym",
-        "home_workout",
-        "jogging",
-        "running",
-        "cycling",
-        "walking",
-    }
+    activity = ACTIVITY_ALIASES.get(activity, activity)
+    supported = set(SPORTS)
     quality = assess_observation_quality(observation)
     if activity not in supported:
         return FitnessRuleResult(

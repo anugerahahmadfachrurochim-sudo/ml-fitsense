@@ -1,6 +1,6 @@
 from datetime import datetime, timezone, timedelta
 
-from src.data_quality import assess_observation_quality
+from src.data.data_quality import assess_observation_quality
 
 
 def test_complete_recent_observation_is_high_quality():

@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from .config import BASE_FEATURES, FEATURE_DEFAULTS
+from ..config import BASE_FEATURES, FEATURE_DEFAULTS
 
 
 def normalize_input(frame: pd.DataFrame) -> pd.DataFrame:

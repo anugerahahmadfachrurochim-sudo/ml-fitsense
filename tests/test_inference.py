@@ -1,5 +1,11 @@
+import json
+
+import pytest
+
 from src.config import MODEL_SPECS
-from src.inference import ActivityPredictor
+from src.ml.inference import ActivityPredictor
+from src.ml.model_registry import IncompatibleModelError
+from src.ml.models import ALL_FEATURES
 
 
 class FakeRegressor:
@@ -22,6 +28,9 @@ class FakeThreeClass:
 
 
 def _predictor(tmp_path):
+    (tmp_path / "metadata.json").write_text(
+        json.dumps({"features": ALL_FEATURES}), encoding="utf-8"
+    )
     predictor = ActivityPredictor(tmp_path)
     predictor.models = {
         "calorie_model": FakeRegressor(),
@@ -58,6 +67,21 @@ def test_prediction_report_is_bilingual(tmp_path):
         english["healthScreening"]["bmiCategoryLabel"]
     )
     assert set(english["disclaimers"]) == {"id", "en"}
+
+
+def test_predictor_rejects_missing_metadata(tmp_path):
+    with pytest.raises(IncompatibleModelError) as error:
+        ActivityPredictor(tmp_path)
+    assert error.value.reasons == ("model_metadata_missing",)
+
+
+def test_predictor_rejects_incompatible_features(tmp_path):
+    (tmp_path / "metadata.json").write_text(
+        json.dumps({"features": ["wrong"]}), encoding="utf-8"
+    )
+    with pytest.raises(IncompatibleModelError) as error:
+        ActivityPredictor(tmp_path)
+    assert error.value.reasons == ("incompatible_feature_version",)
 
 
 def test_missing_inputs_are_reported_as_missing(tmp_path):

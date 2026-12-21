@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
+PREDICTION_LOG = ROOT / "logs" / "predictions.jsonl"
 
 SUPPORTED_LOCALES = ("id", "en")
 DEFAULT_LOCALE = "id"
@@ -19,6 +20,26 @@ SPORTS = (
     "cycling",
     "walking",
 )
+
+# Every activity id the mobile client can send, including the ones that only
+# differ by setting or that the rules cannot score yet.
+ACTIVITY_KINDS = (
+    *SPORTS,
+    "outdoor_walking",
+    "outdoor_running",
+    "workout",
+    "swimming",
+    "strength",
+    "yoga",
+    "other",
+)
+
+# Wire ids that map onto a scorable sport for the intensity baseline.
+ACTIVITY_ALIASES = {
+    "outdoor_walking": "walking",
+    "outdoor_running": "running",
+    "workout": "gym",
+}
 
 # Every feature the models may consume. Missing values at inference time are
 # filled from FEATURE_DEFAULTS; they are never silently treated as measured.

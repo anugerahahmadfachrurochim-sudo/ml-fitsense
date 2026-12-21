@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.config import FEATURE_DEFAULTS
-from src.data_schema import validate_dataset
+from src.data.data_schema import validate_dataset
 
 
 def _full_row(**overrides):

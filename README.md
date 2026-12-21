@@ -35,10 +35,10 @@ data_quality.assess_observation_quality
         │        └─ bilingual warnings
         │
         ▼
-service.analyze  ── deterministic envelope (locale: id | en)
+services.service.analyze  ── deterministic envelope (locale: id | en)
         │
         ▼
-inference.ActivityPredictor ── trained model registry
+ml.inference.ActivityPredictor ── trained model registry
         ├─ calorie_model
         ├─ intensity_model
         ├─ fitness_model
@@ -56,25 +56,18 @@ ml/
 ├── models/                     serialized models + metadata
 ├── reports/                    evaluation report + model card
 ├── src/
-│   ├── config.py               features, sports, model registry
+│   ├── api/                    FastAPI app and routes (/health, /analyze, /predict)
+│   ├── data/                   dataset validation, quality checks, features
+│   ├── domain/                 observation schema, screening, fitness rules
+│   ├── ml/                     models, training, evaluation, registry, inference, monitoring
+│   ├── services/               intelligence service and prediction facade
+│   ├── config.py               features, sports, activity kinds, paths
 │   ├── contracts.py            bilingual client contract constants
-│   ├── data_quality.py         source/timestamp/staleness checks
-│   ├── data_schema.py          dataset validation
-│   ├── evaluation.py           calibration and release gates
-│   ├── features.py             feature engineering + defaults
-│   ├── fitness_rules.py        deterministic fitness baseline
-│   ├── health_screening.py     BMI, vitals, symptoms, organ systems
-│   ├── inference.py            unified bilingual prediction report
-│   ├── localization.py         ID/EN message catalog
-│   ├── model_registry.py       artifact provenance and compatibility
-│   ├── models.py               model factories
-│   ├── monitoring.py           prediction logging
-│   ├── observation_schema.py   canonical observation validation
-│   ├── prediction_service.py   rules/model facade
-│   ├── service.py              JSON-in/JSON-out intelligence service
-│   └── training.py             split, fit, and evaluation helpers
-├── tests/                      data, feature, model, service tests
+│   └── localization.py         ID/EN message catalog
+├── tests/                      data, feature, model, service, and API tests
+├── Dockerfile                  container image for the ML API
 ├── generate_dataset.py         synthetic bootstrap generator
+├── build_dataset_from_export.py  real app exports -> training CSV
 ├── train.py                    multi-module training + reports
 ├── run_inference.py            bilingual inference smoke test
 ├── install_and_train.ps1       Windows setup and full run

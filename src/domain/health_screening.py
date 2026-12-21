@@ -15,8 +15,8 @@ Two interfaces are served from the same result:
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .data_quality import assess_observation_quality
-from .localization import message
+from ..data.data_quality import assess_observation_quality
+from ..localization import message
 
 # Field -> (minimum, maximum) plausibility range. Shared with the observation
 # schema so ML, backend, and mobile agree on what is a valid measurement.

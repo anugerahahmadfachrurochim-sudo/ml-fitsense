@@ -1,16 +1,24 @@
 """Unified bilingual inference across every FitSense prediction module."""
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from .config import BASE_FEATURES, MODEL_SPECS, MODEL_VERSION, SUPPORTED_LOCALES
-from .features import build_features, supplied_columns
-from .health_screening import screen_health
-from .localization import message, normalize_locale
+from ..config import (
+    BASE_FEATURES,
+    MODEL_DIR,
+    MODEL_SPECS,
+    MODEL_VERSION,
+    SUPPORTED_LOCALES,
+)
+from ..data.features import build_features, supplied_columns
+from ..domain.health_screening import screen_health
+from ..localization import message, normalize_locale
+from .model_registry import IncompatibleModelError
 from .models import ALL_FEATURES
 
 PREDICTION_KEYS = {
@@ -33,22 +41,31 @@ def _plain(value):
     return value
 
 
+@lru_cache(maxsize=1)
+def load_default_predictor() -> "ActivityPredictor":
+    """Load the repository's registry once, after its compatibility gate."""
+    return ActivityPredictor(MODEL_DIR)
+
+
 class ActivityPredictor:
     """Load the trained registry and produce one combined screening report."""
 
     def __init__(self, model_dir: Path):
         self.model_dir = Path(model_dir)
+        metadata_path = self.model_dir / "metadata.json"
+        if not metadata_path.exists():
+            raise IncompatibleModelError(("model_metadata_missing",))
+        self.metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        declared = self.metadata.get("features")
+        if declared is not None and [str(name) for name in declared] != list(
+            ALL_FEATURES
+        ):
+            raise IncompatibleModelError(("incompatible_feature_version",))
         self.models = {}
         for name in MODEL_SPECS:
             path = self.model_dir / f"{name}.joblib"
             if path.exists():
                 self.models[name] = joblib.load(path)
-        metadata_path = self.model_dir / "metadata.json"
-        self.metadata = (
-            json.loads(metadata_path.read_text(encoding="utf-8"))
-            if metadata_path.exists()
-            else {}
-        )
 
     def available_models(self) -> list[str]:
         return sorted(self.models)

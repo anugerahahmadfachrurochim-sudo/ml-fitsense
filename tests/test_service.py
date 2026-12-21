@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
-from src.observation_schema import parse_observation, unit_catalog
-from src.service import SERVICE_VERSION, analyze
+from src.domain.observation_schema import parse_observation, unit_catalog
+from src.services.service import SERVICE_VERSION, analyze
 
 
 def test_valid_observation_is_normalized():
@@ -44,7 +44,7 @@ def test_invalid_values_are_rejected_with_stable_reasons():
             "spo2_percent": 140,
             "source": "psychic",
             "profile": "martian",
-            "activity_kind": "swimming",
+            "activity_kind": "teleporting",
             "symptoms": ["cough", "unknown_symptom"],
             "observed_at": "not-a-date",
         }

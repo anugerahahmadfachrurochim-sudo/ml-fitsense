@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from src.model_registry import (
+from src.ml.model_registry import (
     FEATURE_VERSION,
     IncompatibleModelError,
     ModelMetadata,

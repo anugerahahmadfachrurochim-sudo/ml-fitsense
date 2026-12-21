@@ -14,11 +14,11 @@ from src.config import (
     SPORTS,
     SUPPORTED_LOCALES,
 )
-from src.data_schema import validate_dataset
-from src.features import build_features
+from src.data.data_schema import validate_dataset
+from src.data.features import build_features
 from src.localization import message
-from src.models import ALL_FEATURES
-from src.training import evaluate_on_test, split_dataset, train_and_evaluate
+from src.ml.models import ALL_FEATURES
+from src.ml.training import evaluate_on_test, split_dataset, train_and_evaluate
 
 LIMITATIONS = {
     "id": [

@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src.inference import ActivityPredictor
+from src.ml.inference import ActivityPredictor
 
 DEMO_ACTIVITY = {
     "activity_kind": "running",

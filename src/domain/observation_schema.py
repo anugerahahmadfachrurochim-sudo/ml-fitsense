@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from math import isfinite
 
+from ..config import ACTIVITY_KINDS
 from .health_screening import SUPPORTED_RANGES, SYMPTOM_CATALOG
 
 SOURCES = (
@@ -23,15 +24,7 @@ SOURCES = (
     "integration",
 )
 PROFILES = ("general", "athlete", "older_adult", "chronic_condition")
-ACTIVITIES = (
-    "fitness",
-    "gym",
-    "home_workout",
-    "jogging",
-    "running",
-    "cycling",
-    "walking",
-)
+ACTIVITIES = ACTIVITY_KINDS
 SEXES = ("male", "female", "other", "unknown")
 
 MAX_FUTURE_SKEW = timedelta(hours=1)

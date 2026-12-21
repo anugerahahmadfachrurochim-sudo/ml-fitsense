@@ -5,8 +5,8 @@ from sklearn.ensemble import GradientBoostingRegressor, RandomForestClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from .config import FEATURES
-from .features import DERIVED_FEATURES
+from ..config import FEATURES
+from ..data.features import DERIVED_FEATURES
 
 ALL_FEATURES = FEATURES + DERIVED_FEATURES
 CATEGORICAL = ["activity_kind", "sex", "smoking_status"]

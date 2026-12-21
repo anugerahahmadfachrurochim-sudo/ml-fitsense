@@ -15,7 +15,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 
-from .config import MODEL_SPECS
+from ..config import MODEL_SPECS
 from .models import (
     ALL_FEATURES,
     calorie_model,

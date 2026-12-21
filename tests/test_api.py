@@ -36,6 +36,44 @@ def test_analyze_returns_the_bilingual_envelope() -> None:
     assert "result" in body
 
 
+def test_analyze_includes_the_trained_models() -> None:
+    response = client.post(
+        "/analyze?locale=id",
+        json={
+            "activity_kind": "running",
+            "duration_minutes": 30,
+            "distance_km": 4.5,
+            "average_heart_rate": 150,
+            "height_cm": 170,
+            "body_weight_kg": 65,
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["models"]["modelVersion"]
+    assert body["models"]["predictions"]["calories"]["status"] == "ok"
+    assert body["models"]["recommendations"] is not None
+
+
+def test_predict_endpoint_serves_the_registry() -> None:
+    response = client.post(
+        "/predict?locale=id",
+        json={
+            "activity_kind": "running",
+            "duration_minutes": 30,
+            "distance_km": 4.5,
+            "average_heart_rate": 150,
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["locale"] == "id"
+    assert body["predictions"]["intensity"]["status"] == "ok"
+    assert set(body["disclaimers"]) == {"id", "en"}
+
+
 def test_analyze_abstains_on_an_empty_observation() -> None:
     response = client.post("/analyze", json={})
 

@@ -1,4 +1,4 @@
-from src.health_screening import screen_health
+from src.domain.health_screening import screen_health
 
 
 BASE = {
