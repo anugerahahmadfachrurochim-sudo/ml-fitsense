@@ -4,10 +4,10 @@ Single source of truth for the vocabulary the API may return. Severity and
 quality ranks decide which value wins when several modules disagree.
 """
 
-from .config import SPORTS, SUPPORTED_LOCALES as _SUPPORTED_LOCALES
+from .config import ACTIVITY_KINDS, SUPPORTED_LOCALES as _SUPPORTED_LOCALES
 
 SUPPORTED_LOCALES = _SUPPORTED_LOCALES
-SUPPORTED_ACTIVITIES = SPORTS
+SUPPORTED_ACTIVITIES = ACTIVITY_KINDS
 SUPPORTED_PROFILES = ("general", "athlete", "older_adult", "chronic_condition")
 
 BIOMETRIC_FIELDS = (
