@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from ...ml.inference import load_default_predictor
 from ...ml.model_registry import IncompatibleModelError
+from ...services.prediction_service import predict_activity as build_prediction
 
 router = APIRouter(tags=["prediction"])
 
@@ -28,4 +29,4 @@ def predict_activity(
                 "reasons": list(error.reasons),
             },
         ) from error
-    return predictor.predict(activity, locale=locale)
+    return build_prediction(activity, predictor, locale=locale)

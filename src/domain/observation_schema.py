@@ -10,20 +10,11 @@ from datetime import datetime, timedelta, timezone
 from math import isfinite
 
 from ..config import ACTIVITY_KINDS
+from ..contracts import DATA_SOURCES, SUPPORTED_PROFILES
 from .health_screening import SUPPORTED_RANGES, SYMPTOM_CATALOG
 
-SOURCES = (
-    "manual",
-    "sensor",
-    "wearable",
-    "gps",
-    "strava",
-    "glucometer",
-    "ecg",
-    "lab",
-    "integration",
-)
-PROFILES = ("general", "athlete", "older_adult", "chronic_condition")
+SOURCES = DATA_SOURCES
+PROFILES = SUPPORTED_PROFILES
 ACTIVITIES = ACTIVITY_KINDS
 SEXES = ("male", "female", "other", "unknown")
 

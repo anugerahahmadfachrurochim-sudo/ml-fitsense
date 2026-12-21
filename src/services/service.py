@@ -7,15 +7,13 @@ override the deterministic screening here.
 
 from datetime import datetime, timezone
 
+from ..contracts import QUALITY_RANK as _QUALITY, STATUS_SEVERITY as _SEVERITY
 from ..domain.fitness_rules import classify_activity
 from ..domain.health_screening import screen_health
 from ..localization import SUPPORTED_LOCALES
 from ..domain.observation_schema import Observation, parse_observation
 
 SERVICE_VERSION = "intelligence-service-v1"
-
-_SEVERITY = {"ok": 0, "stale": 1, "insufficient_data": 2, "invalid": 3, "error": 4}
-_QUALITY = {"high": 0, "medium": 1, "low": 2, "insufficient": 3}
 
 
 def _worst_status(statuses: list[str]) -> str:
