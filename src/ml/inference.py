@@ -126,6 +126,11 @@ class ActivityPredictor:
             activity, supplied=supplied, locale=locale
         )
         recommendation_keys: list[str] = []
+        activity_kind = str(activity.get("activity_kind", "")).strip().lower()
+        if activity_kind in {"gym", "strength"}:
+            recommendation_keys.append("rec_gym_recovery")
+        elif activity_kind in {"fitness", "home_workout", "workout"}:
+            recommendation_keys.append("rec_fitness_mix")
         intensity = predictions.get("intensity", {}).get("label")
         if intensity == "high":
             recommendation_keys.append("rec_intensity_high")

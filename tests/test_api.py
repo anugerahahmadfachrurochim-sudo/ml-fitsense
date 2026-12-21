@@ -74,6 +74,24 @@ def test_predict_endpoint_serves_the_registry() -> None:
     assert set(body["disclaimers"]) == {"id", "en"}
 
 
+def test_predict_gives_gym_its_own_recommendation() -> None:
+    response = client.post(
+        "/predict?locale=id", json={"activity_kind": "gym", "duration_minutes": 30}
+    )
+
+    keys = [item["key"] for item in response.json()["recommendations"]]
+    assert "rec_gym_recovery" in keys
+
+
+def test_predict_gives_fitness_its_own_recommendation() -> None:
+    response = client.post(
+        "/predict?locale=en", json={"activity_kind": "fitness", "duration_minutes": 30}
+    )
+
+    keys = [item["key"] for item in response.json()["recommendations"]]
+    assert "rec_fitness_mix" in keys
+
+
 def test_analyze_abstains_on_an_empty_observation() -> None:
     response = client.post("/analyze", json={})
 
