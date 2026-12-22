@@ -76,6 +76,9 @@ ml/
 
 ## Commands
 
+Use **Python 3.11-3.13**: the pinned scientific stack has no wheels for
+newer versions and would fail to build from source.
+
 ```powershell
 cd C:\Users\Nnoeccell\Applikasi-Penelitian\ml
 python -m pip install -r requirements.txt
