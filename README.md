@@ -76,8 +76,12 @@ ml/
 
 ## Commands
 
-Use **Python 3.11-3.13**: the pinned scientific stack has no wheels for
-newer versions and would fail to build from source.
+Use **Python 3.11-3.15**: the pinned scientific stack ships wheels for those
+versions. Outside that range scikit-learn is built from source and fails.
+
+Run everything from the project virtual environment. The trained model
+artifacts are tied to the scikit-learn version in `requirements.txt`; a
+different global installation cannot load them.
 
 ```powershell
 cd C:\Users\Nnoeccell\Applikasi-Penelitian\ml

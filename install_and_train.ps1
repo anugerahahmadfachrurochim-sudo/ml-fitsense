@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 
-# The pinned scientific stack (numpy, pandas, scikit-learn) only has wheels for
-# Python 3.11-3.13. Running on a newer Python forces a source build that fails.
-$supported = @("3.11", "3.12", "3.13")
+# The pinned scientific stack ships wheels for Python 3.11-3.15. Other
+# versions force a source build of scikit-learn that fails on Windows.
+$supported = @("3.11", "3.12", "3.13", "3.14", "3.15")
 $venv = ".venv"
 $venvPython = Join-Path $venv "Scripts\python.exe"
 

@@ -1,6 +1,6 @@
 {
   "modelVersion": "fitsense-ml-v3",
-  "trainedAt": "2026-12-11T19:33:07.544949+00:00",
+  "trainedAt": "2026-12-22T13:10:39.775034+00:00",
   "dataset": {
     "rows": 20000,
     "sports": [
@@ -105,10 +105,10 @@
         "target": "calories"
       },
       "test": {
-        "mae": 32.298507294512206,
-        "rmse": 44.954680055144934,
-        "r2": 0.9927527108799773,
-        "mape": 0.07195538081775783
+        "mae": 32.29794365035277,
+        "rmse": 44.95210274319115,
+        "r2": 0.9927535418497195,
+        "mape": 0.07196362181955891
       }
     },
     "intensity_model": {
@@ -245,18 +245,18 @@
       "target": "fitness_score",
       "artifact": "fitness_model.joblib",
       "validation": {
-        "mae": 0.21847206439389397,
-        "rmse": 0.30482053073808335,
-        "r2": 0.9993388174530164,
-        "mape": 0.003578976762562985,
+        "mae": 0.21748436588871922,
+        "rmse": 0.30290926770409365,
+        "r2": 0.9993470828542896,
+        "mape": 0.003561386964723398,
         "task": "regression",
         "target": "fitness_score"
       },
       "test": {
-        "mae": 0.22413242698586447,
-        "rmse": 0.3077336323922145,
-        "r2": 0.9993505753251287,
-        "mape": 0.0036539643768161295
+        "mae": 0.22312453600292456,
+        "rmse": 0.30566970309796765,
+        "r2": 0.9993592573256534,
+        "mape": 0.0036377905418655747
       }
     },
     "cardiovascular_model": {
@@ -264,8 +264,8 @@
       "target": "cardiovascular_screening",
       "artifact": "cardiovascular_model.joblib",
       "validation": {
-        "accuracy": 0.999375,
-        "macroF1": 0.9993580484673408,
+        "accuracy": 0.9990625,
+        "macroF1": 0.9990371730437738,
         "labels": [
           "0",
           "1"
@@ -273,48 +273,48 @@
         "classificationReport": {
           "0": {
             "precision": 1.0,
-            "recall": 0.99892530897367,
-            "f1-score": 0.9994623655913979,
+            "recall": 0.9983879634605051,
+            "f1-score": 0.9991933315407368,
             "support": 1861.0
           },
           "1": {
-            "precision": 0.9985085756897838,
+            "precision": 0.9977645305514158,
             "recall": 1.0,
-            "f1-score": 0.9992537313432835,
+            "f1-score": 0.9988810145468109,
             "support": 1339.0
           },
-          "accuracy": 0.999375,
+          "accuracy": 0.9990625,
           "macro avg": {
-            "precision": 0.9992542878448919,
-            "recall": 0.999462654486835,
-            "f1-score": 0.9993580484673408,
+            "precision": 0.9988822652757079,
+            "recall": 0.9991939817302525,
+            "f1-score": 0.9990371730437738,
             "support": 3200.0
           },
           "weighted avg": {
-            "precision": 0.9993759321401938,
-            "recall": 0.999375,
-            "f1-score": 0.9993750651982026,
+            "precision": 0.9990645957526081,
+            "recall": 0.9990625,
+            "f1-score": 0.999062646398591,
             "support": 3200.0
           }
         },
         "confusionMatrix": [
           [
-            1859,
-            2
+            1858,
+            3
           ],
           [
             0,
             1339
           ]
         ],
-        "rocAuc": 0.999997993482027,
+        "rocAuc": 0.9999963882676486,
         "rocAucStatus": "computed",
         "task": "classification",
         "target": "cardiovascular_screening"
       },
       "test": {
-        "accuracy": 0.99975,
-        "macroF1": 0.9997453416461459,
+        "accuracy": 1.0,
+        "macroF1": 1.0,
         "labels": [
           "0",
           "1"
@@ -322,34 +322,34 @@
         "classificationReport": {
           "0": {
             "precision": 1.0,
-            "recall": 0.9995596653456627,
-            "f1-score": 0.9997797841885048,
+            "recall": 1.0,
+            "f1-score": 1.0,
             "support": 2271.0
           },
           "1": {
-            "precision": 0.999421965317919,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1-score": 0.9997108991037872,
+            "f1-score": 1.0,
             "support": 1729.0
           },
-          "accuracy": 0.99975,
+          "accuracy": 1.0,
           "macro avg": {
-            "precision": 0.9997109826589595,
-            "recall": 0.9997798326728313,
-            "f1-score": 0.9997453416461459,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
             "support": 4000.0
           },
           "weighted avg": {
-            "precision": 0.9997501445086705,
-            "recall": 0.99975,
-            "f1-score": 0.9997500086106357,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
             "support": 4000.0
           }
         },
         "confusionMatrix": [
           [
-            2270,
-            1
+            2271,
+            0
           ],
           [
             0,
@@ -365,8 +365,8 @@
       "target": "metabolic_screening",
       "artifact": "metabolic_model.joblib",
       "validation": {
-        "accuracy": 1.0,
-        "macroF1": 1.0,
+        "accuracy": 0.999375,
+        "macroF1": 0.999046642423578,
         "labels": [
           "0",
           "1"
@@ -374,48 +374,48 @@
         "classificationReport": {
           "0": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
+            "recall": 0.9992125984251968,
+            "f1-score": 0.9996061441512406,
             "support": 2540.0
           },
           "1": {
-            "precision": 1.0,
+            "precision": 0.9969788519637462,
             "recall": 1.0,
-            "f1-score": 1.0,
+            "f1-score": 0.9984871406959153,
             "support": 660.0
           },
-          "accuracy": 1.0,
+          "accuracy": 0.999375,
           "macro avg": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
+            "precision": 0.9984894259818731,
+            "recall": 0.9996062992125985,
+            "f1-score": 0.999046642423578,
             "support": 3200.0
           },
           "weighted avg": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
+            "precision": 0.9993768882175226,
+            "recall": 0.999375,
+            "f1-score": 0.9993753496885798,
             "support": 3200.0
           }
         },
         "confusionMatrix": [
           [
-            2540,
-            0
+            2538,
+            2
           ],
           [
             0,
             660
           ]
         ],
-        "rocAuc": 1.0,
+        "rocAuc": 0.9999999999999999,
         "rocAucStatus": "computed",
         "task": "classification",
         "target": "metabolic_screening"
       },
       "test": {
-        "accuracy": 0.99925,
-        "macroF1": 0.9989068966531818,
+        "accuracy": 0.99875,
+        "macroF1": 0.9981796468314614,
         "labels": [
           "0",
           "1"
@@ -423,41 +423,41 @@
         "classificationReport": {
           "0": {
             "precision": 1.0,
-            "recall": 0.9990390775144138,
-            "f1-score": 0.9995193078032366,
+            "recall": 0.9983984625240231,
+            "f1-score": 0.9991985895175509,
             "support": 3122.0
           },
           "1": {
-            "precision": 0.996594778660613,
+            "precision": 0.9943374858437146,
             "recall": 1.0,
-            "f1-score": 0.9982944855031268,
+            "f1-score": 0.997160704145372,
             "support": 878.0
           },
-          "accuracy": 0.99925,
+          "accuracy": 0.99875,
           "macro avg": {
-            "precision": 0.9982973893303064,
-            "recall": 0.9995195387572069,
-            "f1-score": 0.9989068966531818,
+            "precision": 0.9971687429218573,
+            "recall": 0.9991992312620115,
+            "f1-score": 0.9981796468314614,
             "support": 4000.0
           },
           "weighted avg": {
-            "precision": 0.9992525539160045,
-            "recall": 0.99925,
-            "f1-score": 0.9992504593083624,
+            "precision": 0.9987570781426954,
+            "recall": 0.99875,
+            "f1-score": 0.9987512736783576,
             "support": 4000.0
           }
         },
         "confusionMatrix": [
           [
-            3119,
-            3
+            3117,
+            5
           ],
           [
             0,
             878
           ]
         ],
-        "rocAuc": 1.0,
+        "rocAuc": 0.9999989055552556,
         "rocAucStatus": "computed"
       }
     },
