@@ -19,6 +19,7 @@ from ..config import MODEL_SPECS
 from .models import (
     ALL_FEATURES,
     calorie_model,
+    calorie_nn_model,
     fitness_model,
     intensity_model,
     screening_model,
@@ -31,6 +32,7 @@ FACTORIES = {
     "cardiovascular_model": screening_model,
     "metabolic_model": screening_model,
     "symptom_risk_model": screening_model,
+    "calorie_nn_model": calorie_nn_model,
 }
 
 

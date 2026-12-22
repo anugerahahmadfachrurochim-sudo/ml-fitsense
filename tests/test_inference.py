@@ -34,6 +34,7 @@ def _predictor(tmp_path):
     predictor = ActivityPredictor(tmp_path)
     predictor.models = {
         "calorie_model": FakeRegressor(),
+        "calorie_nn_model": FakeRegressor(),
         "fitness_model": FakeRegressor(),
         "intensity_model": FakeThreeClass(),
         "symptom_risk_model": FakeThreeClass(),
@@ -49,8 +50,8 @@ def test_prediction_report_uses_every_module(tmp_path):
         {"activity_kind": "running", "height_cm": 172, "body_weight_kg": 70}
     )
     assert set(result["predictions"]) == {
-        "calories", "intensity", "fitness", "cardiovascularScreening",
-        "metabolicScreening", "symptomRisk",
+        "calories", "caloriesNeural", "intensity", "fitness",
+        "cardiovascularScreening", "metabolicScreening", "symptomRisk",
     }
     assert result["predictions"]["calories"]["value"] == 42.0
     assert result["healthScreening"]["bmi"] > 0

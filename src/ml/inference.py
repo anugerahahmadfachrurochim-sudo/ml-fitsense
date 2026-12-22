@@ -23,6 +23,7 @@ from .models import ALL_FEATURES
 
 PREDICTION_KEYS = {
     "calorie_model": "calories",
+    "calorie_nn_model": "caloriesNeural",
     "intensity_model": "intensity",
     "fitness_model": "fitness",
     "cardiovascular_model": "cardiovascularScreening",

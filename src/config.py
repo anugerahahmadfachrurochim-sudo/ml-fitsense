@@ -150,6 +150,7 @@ MODEL_SPECS = {
         "target": "symptom_risk_level",
         "task": "classification",
     },
+    "calorie_nn_model": {"target": "calories", "task": "regression"},
 }
 
 MODEL_VERSION = "fitsense-ml-v3"

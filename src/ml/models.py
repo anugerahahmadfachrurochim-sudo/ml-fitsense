@@ -2,6 +2,7 @@
 
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestClassifier
+from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -47,6 +48,20 @@ def intensity_model() -> Pipeline:
             class_weight="balanced",
             random_state=42,
             n_jobs=-1,
+        )
+    )
+
+
+def calorie_nn_model() -> Pipeline:
+    """Deep-learning variant: a three-hidden-layer neural network."""
+    return pipeline(
+        MLPRegressor(
+            hidden_layer_sizes=(128, 64, 32),
+            activation="relu",
+            solver="adam",
+            max_iter=400,
+            early_stopping=True,
+            random_state=42,
         )
     )
 

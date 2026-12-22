@@ -1,6 +1,6 @@
 {
   "modelVersion": "fitsense-ml-v3",
-  "trainedAt": "2026-12-22T13:10:39.775034+00:00",
+  "trainedAt": "2026-12-22T15:32:17.559474+00:00",
   "dataset": {
     "rows": 20000,
     "sports": [
@@ -28,7 +28,8 @@
       "fitness_model": "fitness_score",
       "cardiovascular_model": "cardiovascular_screening",
       "metabolic_model": "metabolic_screening",
-      "symptom_risk_model": "symptom_risk_level"
+      "symptom_risk_model": "symptom_risk_level",
+      "calorie_nn_model": "calories"
     },
     "columns": 59
   },
@@ -588,6 +589,25 @@
         ],
         "rocAucOvrMacro": 1.0,
         "rocAucStatus": "computed"
+      }
+    },
+    "calorie_nn_model": {
+      "task": "regression",
+      "target": "calories",
+      "artifact": "calorie_nn_model.joblib",
+      "validation": {
+        "mae": 24.922840325105525,
+        "rmse": 31.837110909580506,
+        "r2": 0.9963672050658803,
+        "mape": 0.06516270298440024,
+        "task": "regression",
+        "target": "calories"
+      },
+      "test": {
+        "mae": 24.79109194967741,
+        "rmse": 31.974402500949772,
+        "r2": 0.9963336777007311,
+        "mape": 0.06305691258617435
       }
     }
   },

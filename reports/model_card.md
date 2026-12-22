@@ -1,7 +1,7 @@
 # FitSense ML Model Card
 
 - Version: `fitsense-ml-v3`
-- Trained: 2026-12-22T13:10:39.775034+00:00
+- Trained: 2026-12-22T15:32:17.559474+00:00
 - Dataset rows: 20000
 - Locales: id, en
 
@@ -15,6 +15,7 @@
 | `cardiovascular_model` | classification | `cardiovascular_screening` | macroF1 1.0000 |
 | `metabolic_model` | classification | `metabolic_screening` | macroF1 0.9982 |
 | `symptom_risk_model` | classification | `symptom_risk_level` | macroF1 1.0000 |
+| `calorie_nn_model` | regression | `calories` | R2 0.9963 |
 
 ## Limitations
 
