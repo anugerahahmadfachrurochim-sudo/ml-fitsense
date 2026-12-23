@@ -3,6 +3,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from ..dependencies import require_api_key
+from ...notifications.discord import notify_model_rejected
 from ...ml.inference import load_default_predictor
 from ...ml.model_registry import IncompatibleModelError
 from ...services.prediction_service import predict_activity as build_prediction
@@ -23,6 +24,7 @@ def predict_activity(
     try:
         predictor = load_default_predictor()
     except IncompatibleModelError as error:
+        notify_model_rejected(error.reasons)
         raise HTTPException(
             status_code=503,
             detail={
