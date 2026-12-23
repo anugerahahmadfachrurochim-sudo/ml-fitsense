@@ -1,0 +1,268 @@
+{
+  "modelVersion": "fitsense-ml-v3",
+  "generatedAt": "2026-12-23T17:04:32.742789+00:00",
+  "dataset": {
+    "rows": 20000,
+    "source": "activity_health_dataset.csv"
+  },
+  "metrics": {
+    "rows": 20000,
+    "features": 52,
+    "clusters": 2,
+    "silhouette": 0.1532,
+    "inertia": 923855.24,
+    "selection": {
+      "bestK": 2,
+      "scores": {
+        "2": {
+          "silhouette": 0.1532,
+          "inertia": 138864.49
+        },
+        "3": {
+          "silhouette": 0.0754,
+          "inertia": 130649.57
+        },
+        "4": {
+          "silhouette": 0.0564,
+          "inertia": 126071.1
+        },
+        "5": {
+          "silhouette": 0.0475,
+          "inertia": 123090.37
+        },
+        "6": {
+          "silhouette": 0.0423,
+          "inertia": 120926.45
+        },
+        "7": {
+          "silhouette": 0.0428,
+          "inertia": 119215.82
+        },
+        "8": {
+          "silhouette": 0.0336,
+          "inertia": 117886.11
+        }
+      }
+    }
+  },
+  "segments": [
+    {
+      "cluster": 0,
+      "size": 17171,
+      "share": 0.8586,
+      "numericMeans": {
+        "body_weight_kg": 66.453,
+        "duration_minutes": 93.573,
+        "distance_km": 10.835,
+        "speed_kmh": 6.98,
+        "elevation_gain_m": 29.791,
+        "average_heart_rate": 97.814,
+        "cadence": 163.814,
+        "resting_heart_rate": 69.866,
+        "heart_rate_variability_ms": 53.042,
+        "pulse_rate_bpm": 97.84,
+        "systolic_bp": 133.854,
+        "diastolic_bp": 77.77,
+        "spo2_percent": 97.982,
+        "body_temperature_c": 36.7,
+        "fasting_glucose_mg_dl": 92.888,
+        "hba1c_percent": 4.833,
+        "total_cholesterol_mg_dl": 224.776,
+        "hemoglobin_g_dl": 14.014,
+        "waist_cm": 76.219,
+        "body_fat_percent": 28.191,
+        "sleep_hours": 6.99,
+        "age_years": 47.524,
+        "height_cm": 167.878,
+        "medication_count": 1.202,
+        "symptom_count": 1.042,
+        "chest_pain": 0.081,
+        "shortness_of_breath": 0.079,
+        "dizziness": 0.078,
+        "fatigue": 0.079,
+        "palpitations": 0.078,
+        "cough": 0.079,
+        "fever": 0.077,
+        "swelling": 0.08,
+        "abdominal_pain": 0.081,
+        "headache": 0.084,
+        "joint_pain": 0.083,
+        "thirst_excess": 0.085,
+        "frequent_urination": 0.078,
+        "pace_minutes_per_km": 9.776,
+        "heart_rate_reserve_proxy": 0.489,
+        "elevation_per_km": 5.334,
+        "bmi": 23.51,
+        "mean_arterial_pressure": 96.465,
+        "max_heart_rate_expected": 174.733,
+        "heart_rate_intensity": 0.564,
+        "symptom_burden": 1.042,
+        "glucose_risk_ratio": 0.929,
+        "blood_pressure_risk_ratio": 1.115,
+        "wellness_index": 95.009
+      },
+      "categories": {
+        "activity_kind": [
+          {
+            "value": "fitness",
+            "share": 0.1683
+          },
+          {
+            "value": "home_workout",
+            "share": 0.1682
+          },
+          {
+            "value": "gym",
+            "share": 0.1675
+          }
+        ],
+        "sex": [
+          {
+            "value": "male",
+            "share": 0.494
+          },
+          {
+            "value": "female",
+            "share": 0.4858
+          },
+          {
+            "value": "other",
+            "share": 0.0202
+          }
+        ],
+        "smoking_status": [
+          {
+            "value": "never",
+            "share": 0.7024
+          },
+          {
+            "value": "former",
+            "share": 0.177
+          },
+          {
+            "value": "current",
+            "share": 0.1206
+          }
+        ]
+      },
+      "context": {
+        "synthetic_user_id": "synthetic-000000",
+        "calories": 763.833,
+        "intensity": "low",
+        "fitness_score": 55.331,
+        "cardiovascular_screening": 0.427,
+        "metabolic_screening": 0.211,
+        "symptom_risk_level": "moderate"
+      }
+    },
+    {
+      "cluster": 1,
+      "size": 2829,
+      "share": 0.1414,
+      "numericMeans": {
+        "body_weight_kg": 66.425,
+        "duration_minutes": 96.429,
+        "distance_km": 33.97,
+        "speed_kmh": 21.305,
+        "elevation_gain_m": 30.076,
+        "average_heart_rate": 156.278,
+        "cadence": 90.456,
+        "resting_heart_rate": 70.466,
+        "heart_rate_variability_ms": 52.933,
+        "pulse_rate_bpm": 156.263,
+        "systolic_bp": 133.62,
+        "diastolic_bp": 77.622,
+        "spo2_percent": 97.971,
+        "body_temperature_c": 36.695,
+        "fasting_glucose_mg_dl": 93.027,
+        "hba1c_percent": 4.839,
+        "total_cholesterol_mg_dl": 224.729,
+        "hemoglobin_g_dl": 14.011,
+        "waist_cm": 76.236,
+        "body_fat_percent": 28.168,
+        "sleep_hours": 7.008,
+        "age_years": 48.136,
+        "height_cm": 167.784,
+        "medication_count": 1.191,
+        "symptom_count": 1.019,
+        "chest_pain": 0.089,
+        "shortness_of_breath": 0.08,
+        "dizziness": 0.078,
+        "fatigue": 0.074,
+        "palpitations": 0.075,
+        "cough": 0.072,
+        "fever": 0.081,
+        "swelling": 0.082,
+        "abdominal_pain": 0.074,
+        "headache": 0.083,
+        "joint_pain": 0.068,
+        "thirst_excess": 0.08,
+        "frequent_urination": 0.083,
+        "pace_minutes_per_km": 3.023,
+        "heart_rate_reserve_proxy": 0.78,
+        "elevation_per_km": 1.542,
+        "bmi": 23.513,
+        "mean_arterial_pressure": 96.288,
+        "max_heart_rate_expected": 174.305,
+        "heart_rate_intensity": 0.902,
+        "symptom_burden": 1.019,
+        "glucose_risk_ratio": 0.93,
+        "blood_pressure_risk_ratio": 1.113,
+        "wellness_index": 95.1
+      },
+      "categories": {
+        "activity_kind": [
+          {
+            "value": "cycling",
+            "share": 0.9251
+          },
+          {
+            "value": "jogging",
+            "share": 0.0375
+          },
+          {
+            "value": "running",
+            "share": 0.0361
+          }
+        ],
+        "sex": [
+          {
+            "value": "male",
+            "share": 0.5012
+          },
+          {
+            "value": "female",
+            "share": 0.48
+          },
+          {
+            "value": "other",
+            "share": 0.0187
+          }
+        ],
+        "smoking_status": [
+          {
+            "value": "never",
+            "share": 0.7179
+          },
+          {
+            "value": "former",
+            "share": 0.1683
+          },
+          {
+            "value": "current",
+            "share": 0.1138
+          }
+        ]
+      },
+      "context": {
+        "synthetic_user_id": "synthetic-000001",
+        "calories": 913.403,
+        "intensity": "high",
+        "fitness_score": 83.429,
+        "cardiovascular_screening": 0.467,
+        "metabolic_screening": 0.215,
+        "symptom_risk_level": "moderate"
+      }
+    }
+  ]
+}

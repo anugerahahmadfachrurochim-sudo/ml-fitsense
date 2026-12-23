@@ -59,7 +59,7 @@ ml/
 │   ├── api/                    FastAPI app and routes (/health, /analyze, /predict)
 │   ├── data/                   dataset validation, quality checks, features
 │   ├── domain/                 observation schema, screening, fitness rules
-│   ├── ml/                     models, training, evaluation, registry, inference, monitoring
+│   ├── ml/                     models, training, evaluation, registry, inference, monitoring, clustering
 │   ├── services/               intelligence service and prediction facade
 │   ├── config.py               features, sports, activity kinds, paths
 │   ├── contracts.py            bilingual client contract constants
@@ -88,6 +88,7 @@ cd C:\Users\Nnoeccell\Applikasi-Penelitian\ml
 python -m pip install -r requirements.txt
 python generate_dataset.py --rows 20000 --output data/activity_health_dataset.csv
 python train.py --input data/activity_health_dataset.csv --output models
+python cluster.py --input data/activity_health_dataset.csv --output models
 python -m pytest
 python run_inference.py --locale id
 python run_inference.py --locale en
@@ -106,6 +107,16 @@ python run_inference.py --locale en
 
 `models/metadata.json` records features, splits, metrics, locales, and
 limitations. `reports/model_card.md` is the human-readable model card.
+
+## Segmentation
+
+`cluster.py` groups every row with K-Means over all engineered features:
+activity metrics, body measurements, cardiovascular and metabolic signals,
+symptoms, and lifestyle inputs. The number of clusters is chosen by
+silhouette score unless `--clusters` is given. It writes
+`models/segments.joblib` and `reports/segmentation_report.{json,md}`. Targets
+are reported per segment as context, never used to form the groups, and a
+segment is descriptive only, not a diagnosis.
 
 ## Bilingual contract
 
