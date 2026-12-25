@@ -139,9 +139,44 @@ hemoglobin must come from a device, lab, wearable, or user entry.
 | `GET /models` | Registry metadata and whether the artifacts pass the compatibility gate. |
 | `POST /analyze` | Rules envelope plus the trained-model section. |
 | `POST /predict` | Trained-model report only; `503` when the registry is rejected. |
+| `POST /motion/predict` | Backend fallback for a validated accelerometer/gyroscope window. |
 
 When `FITSENSE_ML_API_KEY` is set, `/analyze` and `/predict` require the
 `x-api-key` header; `/health` and `/models` stay public.
+
+### `POST /motion/predict`
+
+The motion fallback accepts a fixed window of smartphone sensor samples:
+
+```json
+{
+  "window_id": "window-1",
+  "samples": [
+    {
+      "accelerometer_x": 0.8,
+      "accelerometer_y": 0.1,
+      "accelerometer_z": 9.8,
+      "gyroscope_x": 0.1,
+      "gyroscope_y": 0.1,
+      "gyroscope_z": 0.1
+    }
+  ]
+}
+```
+
+The response is explicitly marked as a backend fallback:
+
+```json
+{
+  "windowId": "window-1",
+  "activity": "walking",
+  "confidence": 0.9,
+  "isUnknown": false,
+  "source": "backend_fallback",
+  "modelVersion": "motion-baseline-v1",
+  "featureVersion": "motion-features-v1"
+}
+```
 
 ### `models` section of `/analyze`
 

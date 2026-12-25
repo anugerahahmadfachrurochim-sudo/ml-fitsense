@@ -131,3 +131,26 @@ def test_analyze_rejects_an_unknown_locale() -> None:
     response = client.post("/analyze?locale=fr", json={"height_cm": 175})
 
     assert response.status_code == 422
+
+
+def test_motion_predict_returns_backend_fallback_with_model_metadata() -> None:
+    response = client.post(
+        "/motion/predict",
+        json={
+            "window_id": "window-1",
+            "samples": [
+                {
+                    "accelerometer_x": 0.8,
+                    "accelerometer_y": 0.1,
+                    "accelerometer_z": 9.8,
+                    "gyroscope_x": 0.1,
+                    "gyroscope_y": 0.1,
+                    "gyroscope_z": 0.1,
+                }
+            ],
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["source"] == "backend_fallback"
+    assert response.json()["activity"] == "walking"
